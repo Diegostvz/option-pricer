@@ -1,0 +1,9 @@
+[project]
+name = "option-pricer"
+version = "0.1.0"
+description = "European option pricing with Black-Scholes"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
