@@ -8,12 +8,30 @@ from option_pricer.black_scholes import (
     digital_put_price,
     put_price,
 )
+from option_pricer.strategies import (
+    Leg,
+    butterfly,
+    call_spread,
+    digital_as_call_spreads,
+    payoff,
+    price,
+    put_spread,
+    straddle,
+)
 
 __all__ = [
+    "Leg",
+    "butterfly",
     "call_price",
+    "call_spread",
     "d_minus",
     "d_plus",
+    "digital_as_call_spreads",
     "digital_call_price",
     "digital_put_price",
+    "payoff",
+    "price",
     "put_price",
+    "put_spread",
+    "straddle",
 ]
