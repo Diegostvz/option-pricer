@@ -6,6 +6,8 @@ Built while studying the *Equity and FX Derivatives* course of the Master in Qua
 The goal is a small, readable library that grows with the course: pricing first, then option strategies,
 Greeks and implied volatility.
 
+![Payoff at expiry vs Black-Scholes value today of common strategies](docs/images/strategies_overview.png)
+
 ## Features
 
 - Black-Scholes prices for European calls and puts on a non-dividend-paying asset
@@ -58,6 +60,30 @@ condor = call_spread(90, 100) + [Leg("call", 110, -1), Leg("call", 120, 1)]
 See [`examples/strategies_check.py`](examples/strategies_check.py) for spreads, a box spread, a straddle,
 a butterfly and a digital priced and checked against no-arbitrage results.
 
+## Example: a tangram exercise
+
+A typical exam problem gives a payoff at expiry as a table and asks for its fair price. The payoff is
+decomposed into vanilla options (puts for the left tail, call spreads for jumps, a butterfly for the
+triangle, a sold call spread for the right tail), checked at every point and priced by superposition.
+See [`examples/tangram.py`](examples/tangram.py).
+
+![Tangram payoff rebuilt with options and its value today](docs/images/tangram.png)
+
+## Plots
+
+[`examples/plot_payoffs.py`](examples/plot_payoffs.py) draws, for each strategy, the payoff at expiry and
+its Black-Scholes value today; the gap between both curves is the time value. Figures are saved in
+`plots/`, which is not tracked by git; `--docs` refreshes the README images in `docs/images/`.
+
+```bash
+pip install -e ".[plot]"
+python examples/plot_payoffs.py            # all figures in plots/
+python examples/plot_payoffs.py --docs     # also update docs/images/
+```
+
+The plotting script was written with the help of Claude (Anthropic), as it is a visualisation utility and
+not part of the pricing logic. The library, its tests and the other examples are my own work.
+
 ## Installation and tests
 
 ```bash
@@ -72,11 +98,13 @@ python examples/strategies_check.py
 ```
 
 No runtime dependencies: the normal CDF comes from Python's `statistics.NormalDist`.
+matplotlib is only needed for the plots (optional `plot` extra).
 
 ## Roadmap
 
 - [x] Black-Scholes call, put and digital prices
 - [x] Option strategies built from vanilla and digital legs
+- [x] Tangram example and payoff plots
 - [ ] Greeks: delta, gamma, vega, theta, rho
 - [ ] Greeks of a strategy
 - [ ] Implied volatility
