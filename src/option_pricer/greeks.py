@@ -1,0 +1,29 @@
+"""Black-Scholes Greeks for European options on a non-dividend-paying asset.
+
+Each Greek is the partial derivative of the Black-Scholes price with respect to one input.
+"""
+
+from statistics import NormalDist
+
+from option_pricer.black_scholes import d_plus  # reuse it, don't rewrite it
+
+_N = NormalDist()
+
+
+def call_delta(
+    spot: float, strike: float, rate: float, vol: float, maturity: float
+) -> float:
+    """Sensitivity of the call price to the spot: Phi(d+). Between 0 and 1."""
+
+    return _N.cdf(d_plus(spot, strike, rate, vol, maturity))
+
+
+def put_delta(
+    spot: float, strike: float, rate: float, vol: float, maturity: float
+) -> float:
+    """Sensitivity of the put price to the spot. Between -1 and 0.
+
+    Derived from put-call parity: differentiate c - p = S - K e^{-rT} with respect to S.
+    """
+
+    return call_delta(spot, strike, rate, vol, maturity) - 1

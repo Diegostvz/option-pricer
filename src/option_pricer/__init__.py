@@ -8,6 +8,7 @@ from option_pricer.black_scholes import (
     digital_put_price,
     put_price,
 )
+from option_pricer.greeks import call_delta, put_delta
 from option_pricer.strategies import (
     Leg,
     butterfly,
@@ -22,6 +23,7 @@ from option_pricer.strategies import (
 __all__ = [
     "Leg",
     "butterfly",
+    "call_delta",
     "call_price",
     "call_spread",
     "d_minus",
@@ -31,6 +33,7 @@ __all__ = [
     "digital_put_price",
     "payoff",
     "price",
+    "put_delta",
     "put_price",
     "put_spread",
     "straddle",
