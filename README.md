@@ -17,7 +17,7 @@ Greeks and implied volatility.
 - Input validation
 - Tests based on model-free no-arbitrage results: put-call parity, digital parity, price bounds and limits,
   box spread = zero-coupon bond, butterfly price > 0, digital over-replication
-- Delta of calls and puts, tested against finite differences and delta parity
+- Delta and gamma of calls and puts, tested against finite differences and put-call parity
 
 ## Model
 
@@ -106,6 +106,6 @@ matplotlib is only needed for the plots (optional `plot` extra).
 - [x] Black-Scholes call, put and digital prices
 - [x] Option strategies built from vanilla and digital legs
 - [x] Tangram example and payoff plots
-- [ ] Greeks: delta ✓, gamma, vega, theta, rho
+- [ ] Greeks: delta ✓, gamma ✓, vega, theta, rho
 - [ ] Greeks of a strategy
 - [ ] Implied volatility

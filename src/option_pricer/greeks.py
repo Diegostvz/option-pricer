@@ -3,6 +3,7 @@
 Each Greek is the partial derivative of the Black-Scholes price with respect to one input.
 """
 
+import math
 from statistics import NormalDist
 
 from option_pricer.black_scholes import d_plus  # reuse it, don't rewrite it
@@ -27,3 +28,15 @@ def put_delta(
     """
 
     return call_delta(spot, strike, rate, vol, maturity) - 1
+
+
+def gamma(
+    spot: float, strike: float, rate: float, vol: float, maturity: float
+) -> float:
+    """Sensitivity of the delta to the spot: phi(d+) / (S vol sqrt(T)).
+
+    Same for calls and puts (put-call parity: the deltas differ by a constant).
+    Positive for a long option, negative for a short one.
+    """
+    d1 = d_plus(spot, strike, rate, vol, maturity)
+    return _N.pdf(d1) / (spot * vol * math.sqrt(maturity))
